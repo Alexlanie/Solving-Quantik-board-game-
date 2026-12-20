@@ -18,7 +18,7 @@ import os
 import sqlite3
 
 
-NAME = 'solver_test.bd'
+NAME = 'solver.bd'
 FILE_SCRIPT = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(FILE_SCRIPT, NAME)
 
