@@ -1,13 +1,11 @@
 '''
 This document is fully in english
 
-
-It explains how to create a database of all the positions of the game and how to use it to play with the computer.
+It explains how to create a database of all the positions of the game with less than 5pieces on board.
 I think that is possible to improve speed by using classes so if you want to do it, you can do it. I don't have time to do it now.
 
 On the database in GitHub I made some hand adjustments to make more precise move when you are loosing.
 '''
-
 
 
 import time
@@ -87,7 +85,7 @@ def backtracking_db(n) :
                     add_move(id_bo_par, piece[0], i, j, change_player(player))
             else :
                 print('position not found', id_bo_enf, id_bo_par, bo_par, c) #normaly never printed
-    return f'stage{n} added with the backtracking method'
+    print(f'stage{n} added with the backtracking method')
 
 
 def fill_db(n) : # only boards with n pieces
@@ -130,7 +128,7 @@ def fill_db(n) : # only boards with n pieces
             winner = 'B'
         if not position_in_db(id_pos) : 
             add_move(id_pos, piece, i, j, winner)
-    return f'stage{n} added with the fill_db method'
+    print(f'stage{n} added with the fill_db method')
 
 
 def piece_to_number(piece) :
@@ -193,14 +191,14 @@ def number_to_board(num) :
             L[i][j] = number_to_piece(num[2*n]) + number_to_player(num[2*n +1])
     return L
 
-def permuter_bo(perm_inv, bo_num) :
+def rearrange_bo(perm_inv, bo_num) :
     new = ''
     for i in range(16) :
         new += bo_num[2 * perm_inv[i]]
         new += bo_num[2 * perm_inv[i] +1]
     return new
 
-def permuter_pi(p, bo_num) :
+def rearrange_pi(p, bo_num) :
     new = ''
     for i in range(16) :
         new += str(p[int(bo_num[2*i])])
@@ -223,7 +221,7 @@ def permutations_bo() :
         result = [0 for _ in range(16)]
         for i in range(16) :
             result[i] = g(i)
-        permutations.append((result, inverser_perm(result)))
+        permutations.append((result, reverse_perm(result)))
     return permutations
 
 
@@ -231,11 +229,11 @@ def permutation_pi() :
     L = [[0, *p] for p in permutations(range(1, 5))]
     perm = []
     for e in L :
-        perm.append((e, inverser_perm(e)))
+        perm.append((e, reverse_perm(e)))
     return perm
 
 
-def inverser_perm(p) : # only for lists
+def reverse_perm(p) : # only for lists
     taille = len(p)
     L = [i for i in range(taille)]
     identite = [i for i in range(taille)]
@@ -248,16 +246,14 @@ def inverser_perm(p) : # only for lists
         L = L2
 
 
-
-
 def board_to_equivalent(board):
     board_num = board_to_number(board)
     best_num = ''
 
     for p, p_inv in permutations_bo():        
-        num_bo = permuter_bo(p_inv, board_num)
+        num_bo = rearrange_bo(p_inv, board_num)
         for q, q_inv in permutation_pi():
-            num = permuter_pi(q, num_bo)
+            num = rearrange_pi(q, num_bo)
             if num > best_num:
                 best_num = num
 
@@ -465,6 +461,8 @@ def number_of_boards(n) : #give the real number of boards with n pieces
                 following.add(list_to_tuple(e))
         print(f'len(L{i + 1}) = {len(following)}, temps : {time.perf_counter() - start}')
     return True
+
+
 #len(L1) = 1, temps : 3.5109882010001456
 #len(L2) = 7, temps : 5.253368065998075
 #len(L3) = 70, temps : 15.877459166993503
@@ -474,7 +472,7 @@ def number_of_boards(n) : #give the real number of boards with n pieces
 
 
 if __name__ == '__main__' :
-    fill_db(5)
+    fill_db(5) #on the first 10min it will do nothing but computing the positions it has to evaluate
     backtracking_db(4)
     backtracking_db(3)
     backtracking_db(2)
