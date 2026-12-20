@@ -39,8 +39,8 @@ def solution(board, player) :
             i,j = new_num_case//4, new_num_case%4
             return explicitation(fr_to_en(winner)), piece_name(new_piece), i, j
     else : #if black begun
-        return solution(apply_func(board, change_player), change_player(player))
-
+        color, move, i, j = solution(apply_func(board, change_player_en), change_player_en(player))
+        return change_explicit_player_en(color), move, i, j
 
 
 '''short and helpful functions'''
@@ -49,12 +49,36 @@ def apply_func(init_board, func) :
     return [[init_board[i][j][0] + func(init_board[i][j][1]) for j in range(4)] for i in range(4)]
 
 
+def change_player(player) :
+    if player == "N" :
+        return "B"
+    if player == 'B' :
+        return "N"
+    if player == '0' :
+        return '0'
+
+
+def change_player_en(player) :
+    if player == 'W' :
+        return "B"
+    if player == 'B' :
+        return "W"
+    if player == '0' :
+        return '0'
+
+def change_explicit_player_en(player) :
+    if player == 'Black' :
+        return 'White'
+    else :
+        return 'Black'
+
 
 def explicitation(color) :
     if color == 'B' :
         return 'Black'
     elif color == 'W' :
         return 'White'
+
 
 def piece_name(str) : 
     if str == 'K' : 
@@ -63,8 +87,9 @@ def piece_name(str) :
         return 'Pyramid'
     elif str == 'S' : 
         return 'Sphere'
-    else : 
+    elif str == 'C' :
         return 'Cylinder'
+
 
 def fr_to_en(str) :
     if str == 'B' :
@@ -74,6 +99,7 @@ def fr_to_en(str) :
     if str == '0' :
         return '0'
 
+
 def en_to_fr(str) :
     if str == 'W':
         return 'B'
@@ -81,6 +107,7 @@ def en_to_fr(str) :
         return 'N'
     if str == '0' :
         return '0'
+
 
 def give_pieces(board) :
     pieces = create_pieces()
@@ -90,11 +117,12 @@ def give_pieces(board) :
                 pieces[board[i][j]] -= 1
     return pieces
 
+
 def create_pieces() :
     pieces = {"KB":2, "KN":2, "PB":2, "PN":2, "CB":2, "CN":2, "SB":2, "SN":2}
     return pieces
 
-    
+
 def number_pieces(board) :
     nb = 0
     for i in range(4) :
@@ -102,8 +130,6 @@ def number_pieces(board) :
             if board[i][j] != '00':
                 nb += 1
     return nb
-
-
 
 
 '''symplify board with symetries'''
@@ -220,6 +246,8 @@ def revert_perm(p) :
         L = L2
 
 
+
+
 '''solving when position is advanced'''
 
 
@@ -285,13 +313,6 @@ def val(player):
         return 1
     return -1
 
-def change_player(player) :
-    if player == "N" :
-        return "B"
-    if player == 'B' :
-        return "N"
-    if player == '0' :
-        return '0'
 
 def possible_moves(board, pieces, player):
     L = []
