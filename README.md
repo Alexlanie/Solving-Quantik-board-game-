@@ -40,14 +40,13 @@ Note on losing positions: If you are in a losing position, the program will retu
 
 ## Notes
 
-    Language & database: I'm French, so parts of the code may sound a bit strange (I originally wrote the code in French and translated it afterward). Additionally, the database itself is in French:
+### Language & database: I'm French, so parts of the code may sound a bit strange (I originally wrote the code in French and translated it afterward). Additionally, the database itself is in French:
 
-        'B' = Blanc (White)
+- B' = Blanc (White)
+- 'N' = Noir (Black)
+- 
+Keep this in mind if you want to query solve.db directly.
 
-        'N' = Noir (Black)
-
-    Keep this in mind if you want to query solve.db directly.
-
-## Feedback
+### Feedback
 
 If you have any suggestions or questions, don't be shy—feel free to open an issue or reach out!
