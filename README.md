@@ -1,13 +1,34 @@
-# Solving Quantik (board game)
-In this repository we explain how to solve the board game Quantik and we propose a really simple python program which solve a quantik position.
+# Solving Quantik (Board Game)
 
-The python program named easy_quantik_solve.py is the main file of this repository. To make it work you need to download the database named solve.db, put it in the same folder as your python file and run the python file. To find the best move of a position your need to run solution(board, player) where player is a one-letter string ('W' for white and 'B' for black) and the board is a list of list [['00', '00', '00', '00'], ['00', '00', '00', '00'], ['00', '00', '00', '00'], ['00', '00', '00', '00']]. Where you replace the occupied squares by the name of the piece ('K' for Cube, 'C' for Cylinder, 'S' for sphere and 'P' for pyramid) followed by the letter of the player. 
+In this repository, I explain how to solve the abstract strategy board game **Quantik** and provide a simple Python program to find the best move from any given position.
 
-Since you may be in a loosing position the program will give you the last move you can play, try to play another sneaky move to trap your opponent. 
+## Overview
 
-The project is not completely finished and improvements will come in the next days. 
+The main file of this repository is **`easy_quantik_solve.py`**, which uses a precomputed database (`solve.db`) to solve a Quantik position.
 
+## Setup
 
-NB : I'm French so part of the code may sound strange (I wrote the code and then translate it). Moreover the database is in french 'B' correspond to 'Blanc' which means 'White' and 'N' correspond to 'Noir' which means 'Black'. Take this into account if you want to use the database directly. 
-If you have any proposition of question, don't be shy. 
+1. Download the **`solve.db`** database from this repository.
+2. Place `solve.db` in the **same folder** as `easy_quantik_solve.py`.
+3. Run `easy_quantik_solve.py` (or import the `solution` function into your own script).
 
+## Usage
+
+To find the best move for a given position, call `solution(board, player)`:
+
+- **`player`**: A one-letter string: `'W'` for White or `'B'` for Black.
+- **`board`**: A `4×4` list of lists representing the grid. Empty squares are `'00'`. Replace occupied squares with the piece code followed by the player code:
+  - **Pieces**: `'K'` (Cube), `'C'` (Cylinder), `'S'` (Sphere), `'P'` (Pyramid)
+  - **Players**: `'W'` (White), `'B'` (Black)
+
+Example of an empty board:
+
+```python
+board = [
+    ["00", "00", "00", "00"],
+    ["00", "00", "00", "00"],
+    ["00", "00", "00", "00"],
+    ["00", "00", "00", "00"],
+]
+
+move = solution(board, "W")
